@@ -1,43 +1,18 @@
+// Funciona em todas as páginas: cada bloco só roda se a seção dele existir.
+// O conteúdo editável fica em js/conteudo.js. As páginas de paginas/ já o carregam
+// no <head>; o index.html não, então aqui ele é carregado antes de iniciar.
 (() => {
-  // ---------- conteúdo editável ----------
-  const WORDS = ['produto', 'sistema', 'aplicativo', 'chatbot'];
+  const JS = document.currentScript.src;
+  const CONTATO = new URL('../paginas/contato.html', JS).href;
+  if (window.LUNA) return iniciar();
+  const s = document.createElement('script');
+  s.src = new URL('conteudo.js', JS).href;
+  s.onload = iniciar;
+  document.head.append(s);
 
-  const SERVICES = [
-    { title: 'Desenvolvimento de software', chip: 'Software sob medida',
-      desc: 'Sistemas personalizados, plataformas web, aplicativos e portais.',
-      items: ['Sistemas personalizados para a sua operação', 'Plataformas web e painéis', 'Aplicativos Android e iOS', 'Portais e áreas do cliente'],
-      prazo: '[X a Y semanas]', paraQuem: 'Empresas, startups e projetos sociais' },
-    { title: 'Automação de processos', chip: 'Automação',
-      desc: 'Automatização de planilhas, relatórios, tarefas repetitivas e processos administrativos.',
-      items: ['Planilhas que se atualizam sozinhas', 'Relatórios gerados automaticamente', 'Integração entre sistemas que você já usa', 'Rotinas administrativas sem retrabalho'],
-      prazo: '[X a Y semanas]', paraQuem: 'Quem perde horas com trabalho manual' },
-    { title: 'Inteligência artificial', chip: 'Inteligência artificial',
-      desc: 'Chatbots, assistentes inteligentes, agentes de IA e processamento de documentos.',
-      items: ['Chatbots de atendimento', 'Assistentes inteligentes para a equipe', 'Agentes de IA que executam tarefas', 'Leitura e extração de dados de documentos'],
-      prazo: '[X a Y semanas]', paraQuem: 'Atendimento, operações e documentos' },
-    { title: 'Consultoria tecnológica', chip: 'Consultoria',
-      desc: 'Diagnóstico de problemas, levantamento de requisitos e planejamento de soluções digitais.',
-      items: ['Diagnóstico de problemas', 'Levantamento de requisitos', 'Planejamento de soluções digitais', 'Escolha das tecnologias certas'],
-      prazo: '[X semanas]', paraQuem: 'Quem quer planejar antes de investir' }
-  ];
+function iniciar() {
+  const { WORDS, SERVICES, CASES, FAQ } = window.LUNA;
   const CHIPS = SERVICES.map(s => s.chip).concat('Ainda não sei');
-
-  const CASES = [
-    { name: '[Nome do projeto]', client: '[Cliente] · Plataforma de agendamento de aulas e pagamentos.', type: 'Software sob medida', metric: '[+00%]', label: '[métrica de resultado]' },
-    { name: '[Nome do projeto]', client: '[Cliente] · Relatórios mensais gerados automaticamente.', type: 'Automação', metric: '[0h]', label: '[economizadas por semana]' },
-    { name: '[Nome do projeto]', client: '[Cliente] · Chatbot que responde dúvidas no WhatsApp.', type: 'Inteligência artificial', metric: '[00%]', label: '[das dúvidas resolvidas sem atendente]' },
-    { name: '[Nome do projeto]', client: '[Cliente] · App para organizar voluntários e doações.', type: 'Software sob medida', metric: '[000]', label: '[voluntários cadastrados]' },
-    { name: '[Nome do projeto]', client: '[Cliente] · Mapeamento de processos e plano de digitalização.', type: 'Consultoria', metric: '[0]', label: '[processos digitalizados]' }
-  ];
-
-  const FAQ = [
-    ['Quanto custa um projeto com a LUNA?', 'Depende do escopo. Como somos uma associação sem fins lucrativos, nossos valores ficam abaixo da média do mercado. Na primeira conversa, que é gratuita, você já sai com uma estimativa.'],
-    ['Por que contratar uma empresa júnior?', 'Você recebe um projeto com padrão de mercado, feito por estudantes capacitados e acompanhados, por um investimento acessível. E ainda ajuda a formar novos profissionais.'],
-    ['Estudantes conseguem entregar um projeto profissional?', 'Sim. Trabalhamos com processo definido, revisão de código, gestão de projeto e [acompanhamento de professores]. Veja as missões que já entregamos.'],
-    ['Quanto tempo leva?', 'Uma automação simples leva em média [X semanas]; sistemas, aplicativos e soluções com IA, de [X a Y meses]. O prazo exato vem por escrito na proposta.'],
-    ['E depois que o projeto for entregue?', 'Damos [X meses] de suporte para ajustes e treinamos sua equipe para usar a solução sem depender da gente.'],
-    ['Como funciona contrato e pagamento?', 'Contrato formal com CNPJ, emissão de nota fiscal e pagamento [dividido por etapa entregue].']
-  ];
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -48,7 +23,9 @@
 
   // ---------- palavra digitando no H1 ----------
   const wordEl = $('#word');
-  if (reduced) {
+  if (!wordEl) {
+    // página sem o hero
+  } else if (reduced) {
     let i = 0;
     setInterval(() => { i = (i + 1) % WORDS.length; wordEl.textContent = WORDS[i]; }, 2400);
   } else {
@@ -189,17 +166,20 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false); });
 
   // ---------- menu destaca a seção atual ----------
-  const links = $$('.nav-links a');
-  const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      links.forEach(a => a.removeAttribute('aria-current'));
-      const a = byId[en.target.id];
-      if (a) a.setAttribute('aria-current', 'true');
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  Object.keys(byId).concat('topo').forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); });
+  // (nas páginas de paginas/ o item atual já vem marcado pelo componentes/header.js)
+  if ($('#topo')) {
+    const links = $$('.nav-links a[href^="#"]');
+    const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        links.forEach(a => a.removeAttribute('aria-current'));
+        const a = byId[en.target.id];
+        if (a) a.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(byId).concat('topo').forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); });
+  }
 
   // ---------- aparecer ao rolar (bloco inteiro ou filhos em cascata) ----------
   const revealables = () => $$('.reveal, .stagger');
@@ -225,7 +205,7 @@
       bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
       nav.classList.toggle('scrolled', y > 24);
       // planeta sobe devagar (parallax) e gira mais rápido enquanto rola
-      if (!reduced && y < vh * 1.2) orbit.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
+      if (orbit && !reduced && y < vh * 1.2) orbit.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
       saturnBoost = Math.min(.12, saturnBoost + Math.abs(y - lastY) * 0.0004);
       lastY = y;
       // pilares: acende o que está mais perto do meio da tela
@@ -233,10 +213,12 @@
       pillars.forEach(p => { const r = p.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - vh * 0.5); if (d < bestD) { bestD = d; best = p; } });
       pillars.forEach(p => p.classList.toggle('on', p === best));
       // linha do tempo: preenche conforme a seção sobe na tela
-      const r = steps.getBoundingClientRect();
-      const prog = clamp((vh * 0.8 - r.top) / (vh * 0.45), 0, 1);
-      steps.style.setProperty('--p', prog.toFixed(3));
-      stepEls.forEach((s, i) => s.classList.toggle('on', prog > 0 && prog >= i / (stepEls.length - 1) - 0.02));
+      if (steps) {
+        const r = steps.getBoundingClientRect();
+        const prog = clamp((vh * 0.8 - r.top) / (vh * 0.45), 0, 1);
+        steps.style.setProperty('--p', prog.toFixed(3));
+        stepEls.forEach((s, i) => s.classList.toggle('on', prog > 0 && prog >= i / (stepEls.length - 1) - 0.02));
+      }
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     addEventListener('resize', update);
@@ -261,9 +243,15 @@
   modal.addEventListener('click', e => {
     if (e.target === modal || e.target.closest('[data-close]')) modal.close();
     const go = e.target.closest('[data-start]');
-    if (go) { modal.close(); selectChip(go.dataset.start); document.getElementById('contato').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); setTimeout(() => $('#f-nome').focus({ preventScroll: true }), reduced ? 0 : 600); }
+    if (go) { modal.close(); goToContact(go.dataset.start); }
   });
   modal.addEventListener('close', () => { if (lastFocus) lastFocus.focus({ preventScroll: true }); });
+  const goToContact = tipo => {
+    if (!$('#form')) { location.href = CONTATO + '?tipo=' + encodeURIComponent(tipo); return; }
+    selectChip(tipo);
+    $('#contato').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    setTimeout(() => $('#f-nome').focus({ preventScroll: true }), reduced ? 0 : 600);
+  };
 
   const openService = i => {
     const s = SERVICES[i];
@@ -301,9 +289,29 @@
       </div>`);
   };
 
-  // ---------- carrossel de cases ----------
-  const track = $('#track'), dots = $('#dots');
-  track.innerHTML = CASES.map((c, i) => `
+  // ---------- serviços em detalhe (servicos.html) ----------
+  const svcList = $('#svc-list');
+  if (svcList) {
+    svcList.innerHTML = SERVICES.map((s, i) => `
+    <article class="card svc-detail" id="servico-${i + 1}" aria-labelledby="svc-t-${i}">
+      <div class="svc-detail-head">
+        <span class="mono">${String(i + 1).padStart(2, '0')}</span>
+        <h2 id="svc-t-${i}">${esc(s.title)}</h2>
+        <p>${esc(s.desc)}</p>
+        <a class="btn btn-primary" href="${CONTATO}?tipo=${esc(encodeURIComponent(s.chip))}">Começar um projeto <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="svc-detail-body">
+        <ul class="m-list">${s.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <div class="m-meta">
+          <div><span class="mono">Ideal para</span><span>${esc(s.paraQuem)}</span></div>
+          <div><span class="mono">Prazo médio</span><span>${esc(s.prazo)}</span></div>
+        </div>
+      </div>
+    </article>`).join('');
+  }
+
+  // ---------- cases: carrossel (index) e grade completa (missoes.html) ----------
+  const caseCard = (c, i) => `
     <article class="card case">
       <div class="ph">Print do projeto ${i + 1}</div>
       <div class="case-body">
@@ -313,111 +321,134 @@
         <p class="res"><strong>${esc(c.metric)}</strong> <span>${esc(c.label)}</span></p>
         <button type="button" class="link" data-case="${i}">Ver missão completa <span aria-hidden="true">→</span></button>
       </div>
-    </article>`).join('');
+    </article>`;
+  const caseGrid = $('#case-grid');
+  if (caseGrid) caseGrid.innerHTML = CASES.map(caseCard).join('');
+
+  const track = $('#track');
+  if (track) {
+    track.innerHTML = CASES.map(caseCard).join('');
+    initCarousel(track);
+  }
   $$('[data-case]').forEach(b => b.addEventListener('click', () => openCase(+b.dataset.case)));
-  const cards = $$('.case', track);
-  dots.innerHTML = cards.map((_, i) => `<button type="button" aria-label="Ir para a missão ${i + 1}"></button>`).join('');
-  const dotBtns = $$('button', dots);
-  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-  const current = () => Math.round(track.scrollLeft / step());
-  const update = () => {
-    const i = current(), max = track.scrollWidth - track.clientWidth - 2;
-    dotBtns.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
-    $('#prev').disabled = track.scrollLeft <= 2;
-    $('#next').disabled = track.scrollLeft >= max;
-  };
-  const go = i => track.scrollTo({ left: i * step(), behavior: reduced ? 'auto' : 'smooth' });
-  $('#prev').addEventListener('click', () => go(current() - 1));
-  $('#next').addEventListener('click', () => go(current() + 1));
-  dotBtns.forEach((d, i) => d.addEventListener('click', () => go(i)));
-  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); } });
-  addEventListener('resize', update);
-  update();
-  // arrastar com o mouse (no toque o navegador já arrasta sozinho)
-  let drag = null;
-  track.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
-  });
-  addEventListener('pointermove', e => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; track.classList.add('drag'); }
-    if (drag.moved) track.scrollLeft = drag.left - dx;
-  });
-  addEventListener('pointerup', () => {
-    if (!drag) return;
-    const moved = drag.moved; drag = null;
-    if (moved) {
-      track.classList.remove('drag');
-      go(current()); // encaixa no card mais próximo
-      // o clique que vem logo depois de soltar não deve abrir o case
-      const swallow = e => { e.stopPropagation(); e.preventDefault(); };
-      track.addEventListener('click', swallow, { capture: true, once: true });
-      setTimeout(() => track.removeEventListener('click', swallow, { capture: true }), 0);
-    }
-  });
+
+  function initCarousel(track) {
+    const dots = $('#dots');
+    const cards = $$('.case', track);
+    dots.innerHTML = cards.map((_, i) => `<button type="button" aria-label="Ir para a missão ${i + 1}"></button>`).join('');
+    const dotBtns = $$('button', dots);
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const current = () => Math.round(track.scrollLeft / step());
+    const update = () => {
+      const i = current(), max = track.scrollWidth - track.clientWidth - 2;
+      dotBtns.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+      $('#prev').disabled = track.scrollLeft <= 2;
+      $('#next').disabled = track.scrollLeft >= max;
+    };
+    const go = i => track.scrollTo({ left: i * step(), behavior: reduced ? 'auto' : 'smooth' });
+    $('#prev').addEventListener('click', () => go(current() - 1));
+    $('#next').addEventListener('click', () => go(current() + 1));
+    dotBtns.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); } });
+    addEventListener('resize', update);
+    update();
+    // arrastar com o mouse (no toque o navegador já arrasta sozinho)
+    let drag = null;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+    });
+    addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; track.classList.add('drag'); }
+      if (drag.moved) track.scrollLeft = drag.left - dx;
+    });
+    addEventListener('pointerup', () => {
+      if (!drag) return;
+      const moved = drag.moved; drag = null;
+      if (moved) {
+        track.classList.remove('drag');
+        go(current()); // encaixa no card mais próximo
+        // o clique que vem logo depois de soltar não deve abrir o case
+        const swallow = e => { e.stopPropagation(); e.preventDefault(); };
+        track.addEventListener('click', swallow, { capture: true, once: true });
+        setTimeout(() => track.removeEventListener('click', swallow, { capture: true }), 0);
+      }
+    });
+  }
 
   // ---------- FAQ ----------
   const faqList = $('#faq-list');
-  faqList.innerHTML = FAQ.map(([q, a], i) => `
-    <div class="card qa${i === 0 ? ' open' : ''}">
-      <h3><button type="button" class="q" aria-expanded="${i === 0}" aria-controls="fa-${i}" id="fq-${i}">
-        <span>${esc(q)}</span><span class="pm" aria-hidden="true">+</span></button></h3>
-      <div class="a" id="fa-${i}" role="region" aria-labelledby="fq-${i}"><div><p>${esc(a)}</p></div></div>
-    </div>`).join('');
-  $$('.q', faqList).forEach(btn => btn.addEventListener('click', () => {
-    const item = btn.closest('.qa'), willOpen = !item.classList.contains('open');
-    $$('.qa', faqList).forEach(q => { q.classList.remove('open'); $('.q', q).setAttribute('aria-expanded', 'false'); });
-    if (willOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-  }));
+  if (faqList) {
+    faqList.innerHTML = FAQ.map(([q, a], i) => `
+      <div class="card qa${i === 0 ? ' open' : ''}">
+        <h3><button type="button" class="q" aria-expanded="${i === 0}" aria-controls="fa-${i}" id="fq-${i}">
+          <span>${esc(q)}</span><span class="pm" aria-hidden="true">+</span></button></h3>
+        <div class="a" id="fa-${i}" role="region" aria-labelledby="fq-${i}"><div><p>${esc(a)}</p></div></div>
+      </div>`).join('');
+    $$('.q', faqList).forEach(btn => btn.addEventListener('click', () => {
+      const item = btn.closest('.qa'), willOpen = !item.classList.contains('open');
+      $$('.qa', faqList).forEach(q => { q.classList.remove('open'); $('.q', q).setAttribute('aria-expanded', 'false'); });
+      if (willOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    }));
+  }
 
   // ---------- formulário ----------
-  const chipsEl = $('#chips');
+  const form = $('#form');
   let chosen = '';
-  chipsEl.innerHTML = CHIPS.map(c => `<button type="button" class="chip" aria-pressed="false" data-chip="${esc(c)}">${esc(c)}</button>`).join('');
   function selectChip(label) {
     chosen = label;
-    $$('.chip', chipsEl).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chip === label)));
-    chipsEl.removeAttribute('aria-invalid'); $('#e-tipo').textContent = '';
+    $$('#chips .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chip === label)));
+    const chipsEl = $('#chips');
+    if (chipsEl) { chipsEl.removeAttribute('aria-invalid'); $('#e-tipo').textContent = ''; }
   }
-  $$('.chip', chipsEl).forEach(b => b.addEventListener('click', () => selectChip(b.dataset.chip)));
-
-  const form = $('#form'), success = $('#success'), submit = $('#submit');
-  const setErr = (input, errEl, msg) => {
-    errEl.textContent = msg;
-    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-  };
-  const validate = () => {
-    const nome = $('#f-nome'), contato = $('#f-contato');
-    let firstBad = null;
-    const v = contato.value.trim();
-    const okContato = /\S+@\S+\.\S+/.test(v) || v.replace(/\D/g, '').length >= 10;
-    setErr(nome, $('#e-nome'), nome.value.trim() ? '' : 'Diga como podemos te chamar.');
-    if (!nome.value.trim()) firstBad = firstBad || nome;
-    setErr(contato, $('#e-contato'), !v ? 'Deixe um WhatsApp ou e-mail.' : okContato ? '' : 'Confira o número (com DDD) ou o e-mail.');
-    if (!v || !okContato) firstBad = firstBad || contato;
-    if (!chosen) { chipsEl.setAttribute('aria-invalid', 'true'); $('#e-tipo').textContent = 'Escolha uma opção, mesmo que seja “Ainda não sei”.'; firstBad = firstBad || $('.chip', chipsEl); }
-    return firstBad;
-  };
-  $('#f-nome').addEventListener('input', e => { if (e.target.value.trim()) setErr(e.target, $('#e-nome'), ''); });
-  $('#f-contato').addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') validate(); });
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const bad = validate();
-    if (bad) { bad.focus(); return; }
-    submit.setAttribute('aria-busy', 'true'); submit.textContent = 'Enviando…';
-    setTimeout(() => {
-      form.hidden = true; success.hidden = false;
-      $('#success-title').focus();
-      submit.removeAttribute('aria-busy'); submit.textContent = 'Enviar minha ideia →';
-    }, 900);
-  });
-  $('#again').addEventListener('click', () => {
-    form.reset(); chosen = ''; selectChip('');
-    $$('[aria-invalid]', form).forEach(el => el.removeAttribute('aria-invalid'));
-    success.hidden = true; form.hidden = false; $('#f-nome').focus();
-  });
+  if (form) {
+    const chipsEl = $('#chips');
+    chipsEl.innerHTML = CHIPS.map(c => `<button type="button" class="chip" aria-pressed="false" data-chip="${esc(c)}">${esc(c)}</button>`).join('');
+    $$('.chip', chipsEl).forEach(b => b.addEventListener('click', () => selectChip(b.dataset.chip)));
+  
+    // contato.html?tipo=Automação já chega com a opção marcada
+    const tipo = new URLSearchParams(location.search).get('tipo');
+    if (tipo && CHIPS.includes(tipo)) selectChip(tipo);
+  
+    const success = $('#success'), submit = $('#submit');
+    const setErr = (input, errEl, msg) => {
+      errEl.textContent = msg;
+      if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    };
+    const validate = () => {
+      const nome = $('#f-nome'), contato = $('#f-contato');
+      let firstBad = null;
+      const v = contato.value.trim();
+      const okContato = /\S+@\S+\.\S+/.test(v) || v.replace(/\D/g, '').length >= 10;
+      setErr(nome, $('#e-nome'), nome.value.trim() ? '' : 'Diga como podemos te chamar.');
+      if (!nome.value.trim()) firstBad = firstBad || nome;
+      setErr(contato, $('#e-contato'), !v ? 'Deixe um WhatsApp ou e-mail.' : okContato ? '' : 'Confira o número (com DDD) ou o e-mail.');
+      if (!v || !okContato) firstBad = firstBad || contato;
+      if (!chosen) { chipsEl.setAttribute('aria-invalid', 'true'); $('#e-tipo').textContent = 'Escolha uma opção, mesmo que seja “Ainda não sei”.'; firstBad = firstBad || $('.chip', chipsEl); }
+      return firstBad;
+    };
+    $('#f-nome').addEventListener('input', e => { if (e.target.value.trim()) setErr(e.target, $('#e-nome'), ''); });
+    $('#f-contato').addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') validate(); });
+  
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const bad = validate();
+      if (bad) { bad.focus(); return; }
+      submit.setAttribute('aria-busy', 'true'); submit.textContent = 'Enviando…';
+      setTimeout(() => {
+        form.hidden = true; success.hidden = false;
+        $('#success-title').focus();
+        submit.removeAttribute('aria-busy'); submit.textContent = 'Enviar minha ideia →';
+      }, 900);
+    });
+    $('#again').addEventListener('click', () => {
+      form.reset(); chosen = ''; selectChip('');
+      $$('[aria-invalid]', form).forEach(el => el.removeAttribute('aria-invalid'));
+      success.hidden = true; form.hidden = false; $('#f-nome').focus();
+    });
+  }
+}
 })();

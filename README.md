@@ -12,8 +12,12 @@ Protótipo navegável da landing page da **LUNA, Empresa Júnior de Computação
 ## Estrutura
 
 ```text
-index.html          estrutura da página (HTML)
-css/styles.css      estilos
-js/main.js          interações e conteúdo editável (serviços, cases, formulário)
-assets/favicon.svg  ícone da aba
+index.html              página inicial, com todas as seções
+paginas/                uma página para cada item do menu
+                        (sobre, servicos, missoes, como-trabalhamos, tripulacao, faq, contato)
+css/styles.css          estilos
+js/conteudo.js          conteúdo editável: serviços, missões, FAQ
+componentes/            header e rodapé, iguais em todas as páginas
+js/main.js              interações (menu, carrossel, modal, formulário)
+assets/favicon.svg      ícone da aba
 ```

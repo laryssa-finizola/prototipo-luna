@@ -11,14 +11,32 @@ Protótipo navegável da landing page da LUNA, Empresa Júnior de Computação d
 ## Estrutura
 
 ```text
-index.html          estrutura da página (HTML)
-css/styles.css      estilos
-js/main.js          interações e conteúdo editável
-assets/favicon.svg  ícone da aba
+index.html              página inicial, com todas as seções
+paginas/                uma página por item do menu
+  sobre.html
+  servicos.html
+  missoes.html
+  como-trabalhamos.html
+  tripulacao.html
+  faq.html
+  contato.html
+css/styles.css          estilos de todas as páginas
+js/conteudo.js          conteúdo editável (window.LUNA)
+componentes/header.js   <site-header>: menu, menu do celular e logo
+componentes/footer.js   <site-footer>: rodapé, botão do WhatsApp e modal
+js/main.js              interações; cada bloco só roda se a seção existir na página
+assets/favicon.svg      ícone da aba
 ```
 
-- O conteúdo que muda com frequência fica no topo de `js/main.js`, no bloco `conteúdo editável`: `WORDS` (palavras digitadas no H1), `SERVICES`, `CASES` e `FAQ`. Altere os dados lá em vez de mexer no HTML gerado.
-- Mantenha o `<symbol id="luna-logo">` dentro do `index.html`. Se for para um arquivo externo, o `<use href="#luna-logo">` deixa de funcionar quando a página é aberta direto do disco (`file://`).
+- **Não altere o `index.html`** sem pedido explícito. Ele tem o próprio header e rodapé, escritos no HTML e independentes dos componentes; os links do menu e do rodapé apontam para as páginas de `paginas/`. Mudanças no header ou no rodapé das páginas internas não chegam ao index sozinhas: ao mudar um link ou item de menu, mude também no `index.html`.
+- **Header e rodapé das páginas de `paginas/`** ficam só em `componentes/header.js` e `componentes/footer.js`, como os componentes `<site-header pagina="id">` e `<site-footer>`. Nunca copie o HTML deles para dentro das páginas. O atributo `pagina` marca o item atual do menu: `inicio`, `sobre`, `servicos`, `missoes`, `processo`, `tripulacao`, `faq` ou `contato`. Para adicionar um item ao menu, edite `PAGINAS` em `componentes/header.js`; o rodapé usa a mesma lista.
+- **Toda página de `paginas/`** carrega, nesta ordem, `js/conteudo.js`, `componentes/header.js` e `componentes/footer.js` no `<head>`, e `js/main.js` no fim do `<body>`. Para criar uma página nova, copie uma página de `paginas/` (por exemplo `paginas/faq.html`) como modelo. As páginas de `paginas/` usam caminhos com `../` para `css/`, `js/`, `componentes/`, `assets/` e `index.html`.
+- **Links do header e do rodapé** são montados a partir da raiz do site (`RAIZ` em `componentes/header.js`) e funcionam em qualquer pasta. Escreva os caminhos em `PAGINAS` a partir da raiz, como `paginas/sobre.html`.
+- **Seções repetidas:** as seções continuam no `index.html` e também têm página própria. O que está escrito direto no HTML (Sobre, Como trabalhamos, Tripulação, Contato) existe em dois arquivos: ao mudar um texto, mude no `index.html` e na página da seção em `paginas/`. Serviços, missões e FAQ são montados pelo script e não têm esse problema.
+- O `index.html` não carrega `js/conteudo.js`: o `js/main.js` carrega esse arquivo sozinho quando ele não está na página.
+- O conteúdo que muda com frequência fica em `js/conteudo.js`: `WORDS` (palavras digitadas no H1), `SERVICES`, `CASES` e `FAQ`. Altere os dados lá em vez de mexer no HTML gerado.
+- O logo (`<symbol id="luna-logo">`) está escrito no `index.html` e é inserido nas páginas de `paginas/` pelo `<site-header>`. Não o mova para um `.svg` externo: o `<use href="#luna-logo">` deixa de funcionar quando a página é aberta direto do disco (`file://`). Pelo mesmo motivo, não carregue partes da página com `fetch`.
+- `paginas/contato.html?tipo=Automação` abre o formulário com a opção já marcada. Os valores aceitos são os `chip` de `SERVICES`, mais `Ainda não sei`.
 - Cores, fontes e largura máxima são variáveis CSS em `:root`, no início de `css/styles.css`. Use essas variáveis em vez de valores fixos.
 - Breakpoints: `900px` e `640px` (`max-width`).
 
