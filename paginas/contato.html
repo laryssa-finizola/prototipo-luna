@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<title>Contato | LUNA</title>
+<meta name="description" content="Conte sua ideia para a LUNA. Respondemos com os próximos passos, sem compromisso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<script src="../js/conteudo.js"></script>
+<script src="../componentes/header.js"></script>
+<script src="../componentes/footer.js"></script>
+</head>
+<body>
+<site-header pagina="contato"></site-header>
+
+<main>
+<section id="contato" class="contact section" aria-labelledby="h-contato">
+<div class="wrap contact-in">
+<div style="display:flex;flex-direction:column;gap:24px" class="reveal">
+<nav class="crumbs" aria-label="Você está em"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span aria-current="page">Contato</span></nav>
+<h1 id="h-contato">Tem uma ideia? Vamos colocá-la em <span>órbita.</span></h1>
+<p class="lead" style="font-size:19px">Conte o que você precisa. Respondemos em até [48h] úteis com os próximos passos, sem compromisso.</p>
+<dl>
+<dt class="mono">WhatsApp</dt><dd><a href="#contato">([00]) [00000-0000]</a></dd>
+<dt class="mono">E-mail</dt><dd>contato@[luna].com.br</dd>
+<dt class="mono">Instagram</dt><dd>@[luna.ej]</dd>
+<dt class="mono">Endereço</dt><dd>[Prédio], UEPB – [Campus, Cidade – PB]</dd>
+</dl>
+</div>
+<div class="card form-card reveal">
+<form id="form" novalidate>
+<h3>Conte sua ideia</h3>
+<div class="row">
+<label class="field"><span>Nome *</span><input type="text" name="nome" id="f-nome" autocomplete="name" placeholder="Como podemos te chamar?" aria-describedby="e-nome"><small class="err" id="e-nome"></small></label>
+<label class="field"><span>WhatsApp ou e-mail *</span><input type="text" name="contato" id="f-contato" autocomplete="email" placeholder="(00) 00000-0000" aria-describedby="e-contato"><small class="err" id="e-contato"></small></label>
+</div>
+<fieldset>
+<legend class="legend" style="margin-bottom:10px">O que você quer lançar? *</legend>
+<div class="chips" id="chips" aria-describedby="e-tipo"></div>
+<small class="err" id="e-tipo"></small>
+</fieldset>
+<label class="field"><span>Conte sua ideia (opcional)</span><textarea name="ideia" rows="4" placeholder="Ex.: quero automatizar os relatórios que hoje faço na mão toda semana."></textarea></label>
+<button type="submit" class="btn btn-primary btn-lg" id="submit">Enviar minha ideia →</button>
+<p class="form-note">Seus dados ficam só com a gente. Prefere conversar? <a href="#contato">Chame no WhatsApp</a>.</p>
+</form>
+<div class="success" id="success" hidden>
+<span class="check" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<h3 tabindex="-1" id="success-title">Recebemos sua ideia!</h3>
+<p>Em até [48h] úteis alguém da tripulação vai te chamar para uma primeira conversa. Enquanto isso, que tal ver o que já lançamos?</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="missoes.html" class="btn btn-primary">Ver missões</a>
+<button type="button" class="btn btn-ghost" id="again">Enviar outra ideia</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<site-footer></site-footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
