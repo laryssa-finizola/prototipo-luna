@@ -32,7 +32,7 @@ ${servicos}
 </div>
 <div class="foot-bottom">
 <span>© 2026 LUNA — Empresa Júnior de Computação da UEPB · CNPJ [00.000.000/0001-00]</span>
-<div><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">GitHub</a></div>
+<div><a href="https://instagram.com/luna.uepb">Instagram</a><a href="#">LinkedIn</a><a href="https://github.com/lunauepb">GitHub</a></div>
 </div>
 </div>
 </footer>
