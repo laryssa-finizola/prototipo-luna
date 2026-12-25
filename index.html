@@ -1,311 +1,797 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<title>LUNA | Empresa Júnior de Computação da UEPB</title>
-<meta name="description" content="Software sob medida, automação de processos e inteligência artificial com padrão de mercado e preço acessível. Empresa Júnior de Computação da UEPB.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <title>LUNA | Empresa Júnior de Computação da UEPB</title>
+    <meta
+      name="description"
+      content="Software sob medida, automação de processos e inteligência artificial com padrão de mercado e preço acessível. Empresa Júnior de Computação da UEPB."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- logo LUNA (definido uma vez, reutilizado com <use>) -->
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <linearGradient
+          id="lg0"
+          x1="463"
+          y1="764"
+          x2="196.5"
+          y2="352"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#966AF1" />
+          <stop offset="1" stop-color="#BB94F6" />
+        </linearGradient>
+        <linearGradient
+          id="lg1"
+          x1="685"
+          y1="475"
+          x2="880"
+          y2="400"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#261658" />
+          <stop offset="1" stop-color="#382472" />
+        </linearGradient>
+        <linearGradient
+          id="lg2"
+          x1="940"
+          y1="370"
+          x2="1222"
+          y2="504"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#7D51D9" />
+          <stop offset="1" stop-color="#8B5DF5" />
+        </linearGradient>
+        <linearGradient
+          id="lg3"
+          x1="-20"
+          y1="30"
+          x2="-20"
+          y2="630"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#D0C4ED" />
+          <stop offset="0.730769" stop-color="#8751F8" />
+        </linearGradient>
+        <linearGradient
+          id="lg4"
+          x1="1080"
+          y1="477"
+          x2="504"
+          y2="780"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#6D3AF3" />
+          <stop offset="1" stop-color="#5930C5" />
+        </linearGradient>
+        <symbol id="luna-logo" viewBox="0 0 1280 776">
+          <path
+            d="M463 664C453 666.5 443.5 669 435.5 671C417.11 676.59 396.82 679.24 378.01 683.18C320.29 695.27 254 705.19 195.93 690.79C182.39 687.44 169.11 682.44 157.08 675.34C107.93 646.37 109.01 592.18 128.3 544.94C159.28 469.08 244.9 384.49 311.41 337.56C331.21 323.59 351.39 310.02 371.5 296.5C383.61 287.36 399.5 278 412.5 270.5C396.5 277.5 379 287 367.6 292.96C341.95 306.77 317.85 322.53 293.23 338.02C202.33 395.24 102.37 474.2 45.8903 566.86C21.2703 607.26 -2.10966 663.35 22.6103 708.96C42.5203 745.7 87.4003 760.17 126.51 763.1C208.47 769.25 288.48 740.54 363.5 711C386.78 701.84 408.18 693.2 431 683C441 679 453.5 670 463 664Z"
+            fill="url(#lg0)"
+          />
+          <path
+            d="M675 476C747 447 835.5 415.195 900.5 389.195C865.5 412.195 826.5 439.195 799.5 457.195C776.5 473.695 781.5 472.195 742 473.195C717.5 474.195 692 475 675 476Z"
+            fill="url(#lg1)"
+          />
+          <path
+            d="M913 383C943 371.5 992 357 1010.91 352.68C1059.96 339.12 1115.34 328.99 1165.52 342.63C1200.61 352.17 1225.85 375.52 1223.43 413.92C1222.74 424.89 1219.94 435.63 1215.82 445.8C1208.74 463.28 1198.77 479.99 1187.52 495.09C1173.67 513.68 1157.61 530.81 1141.68 547.61C1123 567 1100.5 587 1084.5 602C1116.5 583 1173.94 526.75 1189.39 509.5C1222.19 472.88 1275.43 398.14 1248.31 347.27C1233.83 320.1 1203.83 310.75 1175.04 308.76C1119.88 304.96 1065.06 320.55 1013.63 338.86C990 347 936.5 367.5 913 383Z"
+            fill="url(#lg2)"
+          />
+          <path
+            d="M417 222C417 182 426 164 460 144L663 29C668 26 670 28 670 34V471C670 476 668 479 664 482C664 482 461.5 633 446 628C430.5 623 418 590 417 550V222Z"
+            fill="url(#lg3)"
+          />
+          <path
+            d="M463 664L770 477C776 473 780 472 788 472H1116C1126 472 1126 476 1119 482L915 673C850 735 760 753 680 753C590 753 515 720 463 664Z"
+            fill="url(#lg4)"
+          />
+          <path
+            d="M1077 8C1082 74 1098 123 1193 128C1098 133 1082 182 1077 244C1072 182 1056 133 960 128C1056 123 1072 74 1077 8Z"
+            fill="#9367F7"
+          />
+        </symbol>
+      </defs>
+    </svg>
 
-<!-- logo LUNA (definido uma vez, reutilizado com <use>) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="lg0" x1="463" y1="764" x2="196.5" y2="352" gradientUnits="userSpaceOnUse"><stop stop-color="#966AF1"/><stop offset="1" stop-color="#BB94F6"/></linearGradient>
-<linearGradient id="lg1" x1="685" y1="475" x2="880" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#261658"/><stop offset="1" stop-color="#382472"/></linearGradient>
-<linearGradient id="lg2" x1="940" y1="370" x2="1222" y2="504" gradientUnits="userSpaceOnUse"><stop stop-color="#7D51D9"/><stop offset="1" stop-color="#8B5DF5"/></linearGradient>
-<linearGradient id="lg3" x1="-20" y1="30" x2="-20" y2="630" gradientUnits="userSpaceOnUse"><stop stop-color="#D0C4ED"/><stop offset="0.730769" stop-color="#8751F8"/></linearGradient>
-<linearGradient id="lg4" x1="1080" y1="477" x2="504" y2="780" gradientUnits="userSpaceOnUse"><stop stop-color="#6D3AF3"/><stop offset="1" stop-color="#5930C5"/></linearGradient>
-<symbol id="luna-logo" viewBox="0 0 1280 776">
-<path d="M463 664C453 666.5 443.5 669 435.5 671C417.11 676.59 396.82 679.24 378.01 683.18C320.29 695.27 254 705.19 195.93 690.79C182.39 687.44 169.11 682.44 157.08 675.34C107.93 646.37 109.01 592.18 128.3 544.94C159.28 469.08 244.9 384.49 311.41 337.56C331.21 323.59 351.39 310.02 371.5 296.5C383.61 287.36 399.5 278 412.5 270.5C396.5 277.5 379 287 367.6 292.96C341.95 306.77 317.85 322.53 293.23 338.02C202.33 395.24 102.37 474.2 45.8903 566.86C21.2703 607.26 -2.10966 663.35 22.6103 708.96C42.5203 745.7 87.4003 760.17 126.51 763.1C208.47 769.25 288.48 740.54 363.5 711C386.78 701.84 408.18 693.2 431 683C441 679 453.5 670 463 664Z" fill="url(#lg0)"/>
-<path d="M675 476C747 447 835.5 415.195 900.5 389.195C865.5 412.195 826.5 439.195 799.5 457.195C776.5 473.695 781.5 472.195 742 473.195C717.5 474.195 692 475 675 476Z" fill="url(#lg1)"/>
-<path d="M913 383C943 371.5 992 357 1010.91 352.68C1059.96 339.12 1115.34 328.99 1165.52 342.63C1200.61 352.17 1225.85 375.52 1223.43 413.92C1222.74 424.89 1219.94 435.63 1215.82 445.8C1208.74 463.28 1198.77 479.99 1187.52 495.09C1173.67 513.68 1157.61 530.81 1141.68 547.61C1123 567 1100.5 587 1084.5 602C1116.5 583 1173.94 526.75 1189.39 509.5C1222.19 472.88 1275.43 398.14 1248.31 347.27C1233.83 320.1 1203.83 310.75 1175.04 308.76C1119.88 304.96 1065.06 320.55 1013.63 338.86C990 347 936.5 367.5 913 383Z" fill="url(#lg2)"/>
-<path d="M417 222C417 182 426 164 460 144L663 29C668 26 670 28 670 34V471C670 476 668 479 664 482C664 482 461.5 633 446 628C430.5 623 418 590 417 550V222Z" fill="url(#lg3)"/>
-<path d="M463 664L770 477C776 473 780 472 788 472H1116C1126 472 1126 476 1119 482L915 673C850 735 760 753 680 753C590 753 515 720 463 664Z" fill="url(#lg4)"/>
-<path d="M1077 8C1082 74 1098 123 1193 128C1098 133 1082 182 1077 244C1072 182 1056 133 960 128C1056 123 1072 74 1077 8Z" fill="#9367F7"/>
-</symbol>
-</defs>
-</svg>
+    <!-- NAV -->
+    <header class="nav" id="nav">
+      <span class="progress" id="progress" aria-hidden="true"></span>
+      <div class="nav-in">
+        <a href="#topo" class="brand" aria-label="LUNA, voltar ao início"
+          ><svg width="48" height="29" aria-hidden="true">
+            <use href="#luna-logo" /></svg
+          ><span>LUNA</span></a
+        >
+        <nav class="nav-links" aria-label="Principal">
+          <a href="paginas/sobre.html">Sobre</a>
+          <a href="paginas/servicos.html">Serviços</a>
+          <a href="paginas/missoes.html">Missões</a>
+          <a href="paginas/como-trabalhamos.html">Como trabalhamos</a>
+          <a href="paginas/tripulacao.html">Tripulação</a>
+          <a href="paginas/faq.html">FAQ</a>
+        </nav>
+        <a href="#contato" class="btn btn-primary nav-cta">Fale com a gente</a>
+        <button
+          type="button"
+          class="burger"
+          id="burger"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="drawer"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#F5F3FF"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+        </button>
+      </div>
+    </header>
 
-<!-- NAV -->
-<header class="nav" id="nav">
-<span class="progress" id="progress" aria-hidden="true"></span>
-<div class="nav-in">
-<a href="#topo" class="brand" aria-label="LUNA, voltar ao início"><svg width="48" height="29" aria-hidden="true"><use href="#luna-logo"/></svg><span>LUNA</span></a>
-<nav class="nav-links" aria-label="Principal">
-<a href="paginas/sobre.html">Sobre</a>
-<a href="paginas/servicos.html">Serviços</a>
-<a href="paginas/missoes.html">Missões</a>
-<a href="paginas/como-trabalhamos.html">Como trabalhamos</a>
-<a href="paginas/tripulacao.html">Tripulação</a>
-<a href="paginas/faq.html">FAQ</a>
-</nav>
-<a href="#contato" class="btn btn-primary nav-cta">Fale com a gente</a>
-<button type="button" class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F3FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-</button>
-</div>
-</header>
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <div
+        class="drawer-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+      >
+        <div class="top">
+          <a href="#topo" class="brand"
+            ><svg width="42" height="25" aria-hidden="true">
+              <use href="#luna-logo" /></svg
+            ><span>LUNA</span></a
+          >
+          <button
+            type="button"
+            class="m-close"
+            style="position: static"
+            id="drawer-close"
+            aria-label="Fechar menu"
+          >
+            ×
+          </button>
+        </div>
+        <nav aria-label="Menu móvel">
+          <a href="paginas/sobre.html">Sobre</a>
+          <a href="paginas/servicos.html">Serviços</a>
+          <a href="paginas/missoes.html">Missões</a>
+          <a href="paginas/como-trabalhamos.html">Como trabalhamos</a>
+          <a href="paginas/tripulacao.html">Tripulação</a>
+          <a href="paginas/faq.html">FAQ</a>
+        </nav>
+        <a href="#contato" class="btn btn-primary">Fale com a gente</a>
+      </div>
+    </div>
 
-<div class="drawer" id="drawer" aria-hidden="true">
-<div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
-<div class="top">
-<a href="#topo" class="brand"><svg width="42" height="25" aria-hidden="true"><use href="#luna-logo"/></svg><span>LUNA</span></a>
-<button type="button" class="m-close" style="position:static" id="drawer-close" aria-label="Fechar menu">×</button>
-</div>
-<nav aria-label="Menu móvel">
-<a href="paginas/sobre.html">Sobre</a>
-<a href="paginas/servicos.html">Serviços</a>
-<a href="paginas/missoes.html">Missões</a>
-<a href="paginas/como-trabalhamos.html">Como trabalhamos</a>
-<a href="paginas/tripulacao.html">Tripulação</a>
-<a href="paginas/faq.html">FAQ</a>
-</nav>
-<a href="#contato" class="btn btn-primary">Fale com a gente</a>
-</div>
-</div>
+    <main>
+      <!-- HERO -->
+      <section id="topo" class="hero">
+        <div class="wrap hero-in">
+          <div>
+            <h1>
+              Do primeiro esboço ao <span class="word" id="word">produto</span
+              ><span class="caret" aria-hidden="true"></span><br />no ar.
+            </h1>
+            <p>
+              Software, automação e inteligência artificial feitos pela Empresa
+              Júnior de Computação da UEPB.
+            </p>
+            <div class="hero-ctas">
+              <a href="#contato" class="btn btn-primary btn-lg"
+                >Começar um projeto <span aria-hidden="true">→</span></a
+              >
+              <a href="#missoes" class="btn btn-ghost btn-lg">Ver missões</a>
+            </div>
+          </div>
+          <div class="orbit" aria-hidden="true">
+            <canvas id="saturn"></canvas>
+            <svg class="spark" width="36" height="36" viewBox="0 0 24 24">
+              <path
+                d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"
+                fill="#C4B5FD"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
 
-<main>
-<!-- HERO -->
-<section id="topo" class="hero">
-<div class="wrap hero-in">
-<div>
-<h1>Do primeiro esboço ao <span class="word" id="word">produto</span><span class="caret" aria-hidden="true"></span><br>no ar.</h1>
-<p>Software, automação e inteligência artificial feitos pela Empresa Júnior de Computação da UEPB.</p>
-<div class="hero-ctas">
-<a href="#contato" class="btn btn-primary btn-lg">Começar um projeto <span aria-hidden="true">→</span></a>
-<a href="#missoes" class="btn btn-ghost btn-lg">Ver missões</a>
-</div>
-</div>
-<div class="orbit" aria-hidden="true">
-<canvas id="saturn"></canvas>
-<svg class="spark" width="36" height="36" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" fill="#C4B5FD"/></svg>
-</div>
-</div>
-</section>
+      <!-- PRA QUEM É -->
+      <section
+        aria-labelledby="h-publico"
+        style="border-top: 1px solid var(--line)"
+      >
+        <div class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+          <h2
+            id="h-publico"
+            class="reveal"
+            style="
+              font-size: clamp(30px, 3.4vw, 40px);
+              line-height: 1.1;
+              font-weight: 600;
+            "
+          >
+            Para quem está começando.
+          </h2>
+          <div class="pub-grid stagger">
+            <div>
+              <span class="mono">Negócios locais</span>
+              <p>Ser encontrado no Google.</p>
+            </div>
+            <div>
+              <span class="mono">Startups</span>
+              <p>Validar o MVP gastando pouco.</p>
+            </div>
+            <div>
+              <span class="mono">Projetos sociais</span>
+              <p>Levar a causa mais longe.</p>
+            </div>
+            <div>
+              <span class="mono">Pesquisa e ensino</span>
+              <p>Trocar planilhas por um sistema.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<!-- PRA QUEM É -->
-<section aria-labelledby="h-publico" style="border-top:1px solid var(--line)">
-<div class="wrap" style="padding-top:96px;padding-bottom:96px">
-<h2 id="h-publico" class="reveal" style="font-size:clamp(30px,3.4vw,40px);line-height:1.1;font-weight:600">Para quem está começando.</h2>
-<div class="pub-grid stagger">
-<div><span class="mono">Negócios locais</span><p>Ser encontrado no Google.</p></div>
-<div><span class="mono">Startups</span><p>Validar o MVP gastando pouco.</p></div>
-<div><span class="mono">Projetos sociais</span><p>Levar a causa mais longe.</p></div>
-<div><span class="mono">Pesquisa e ensino</span><p>Trocar planilhas por um sistema.</p></div>
-</div>
-</div>
-</section>
+      <!-- SERVIÇOS -->
+      <section id="servicos" class="band section" aria-labelledby="h-servicos">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 id="h-servicos" class="h2" style="max-width: 720px">
+              Software, automação e IA sob medida
+            </h2>
+            <p class="lead" style="max-width: 360px">
+              Do primeiro esboço ao produto no ar: planejamento, código e
+              entrega no mesmo time.
+            </p>
+          </div>
+          <div class="svc-grid stagger">
+            <button type="button" class="card svc" data-service="0">
+              <span class="ic"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#C4B5FD"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" /></svg
+              ></span>
+              <h3>Desenvolvimento de software</h3>
+              <p>
+                Sistemas personalizados, plataformas web, aplicativos e portais.
+              </p>
+              <span class="link"
+                >Saiba mais <span aria-hidden="true">→</span></span
+              >
+            </button>
+            <button type="button" class="card svc" data-service="1">
+              <span class="ic"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#C4B5FD"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20 11a8 8 0 0 0-14.5-4.5M4 4v3h3M4 13a8 8 0 0 0 14.5 4.5M20 20v-3h-3"
+                  /></svg
+              ></span>
+              <h3>Automação de processos</h3>
+              <p>
+                Automatização de planilhas, relatórios, tarefas repetitivas e
+                processos administrativos.
+              </p>
+              <span class="link"
+                >Saiba mais <span aria-hidden="true">→</span></span
+              >
+            </button>
+            <button type="button" class="card svc" data-service="2">
+              <span class="ic"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#C4B5FD"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M10 3c.5 4.5 2.5 6.5 7 7-4.5.5-6.5 2.5-7 7-.5-4.5-2.5-6.5-7-7 4.5-.5 6.5-2.5 7-7z"
+                  />
+                  <path
+                    d="M18 15c.2 1.8 1 2.6 3 3-2 .4-2.8 1.2-3 3-.2-1.8-1-2.6-3-3 2-.4 2.8-1.2 3-3z"
+                  /></svg
+              ></span>
+              <h3>Inteligência artificial</h3>
+              <p>
+                Chatbots, assistentes inteligentes, agentes de IA e
+                processamento de documentos.
+              </p>
+              <span class="link"
+                >Saiba mais <span aria-hidden="true">→</span></span
+              >
+            </button>
+            <button type="button" class="card svc" data-service="3">
+              <span class="ic"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#C4B5FD"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M16 16l5 5M8.5 11h5M11 8.5v5" /></svg
+              ></span>
+              <h3>Consultoria tecnológica</h3>
+              <p>
+                Diagnóstico de problemas, levantamento de requisitos e
+                planejamento de soluções digitais.
+              </p>
+              <span class="link"
+                >Saiba mais <span aria-hidden="true">→</span></span
+              >
+            </button>
+          </div>
+          <div class="card cta-band reveal">
+            <p>
+              Não sabe por onde começar?
+              <span>A primeira conversa é gratuita.</span>
+            </p>
+            <a href="#contato" class="btn btn-primary">Começar um projeto</a>
+          </div>
+        </div>
+      </section>
 
-<!-- SERVIÇOS -->
-<section id="servicos" class="band section" aria-labelledby="h-servicos">
-<div class="wrap">
-<div class="sec-head reveal">
-<h2 id="h-servicos" class="h2" style="max-width:720px">Software, automação e IA sob medida</h2>
-<p class="lead" style="max-width:360px">Do primeiro esboço ao produto no ar: planejamento, código e entrega no mesmo time.</p>
-</div>
-<div class="svc-grid stagger">
-<button type="button" class="card svc" data-service="0">
-<span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
-<h3>Desenvolvimento de software</h3>
-<p>Sistemas personalizados, plataformas web, aplicativos e portais.</p>
-<span class="link">Saiba mais <span aria-hidden="true">→</span></span>
-</button>
-<button type="button" class="card svc" data-service="1">
-<span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v3h3M4 13a8 8 0 0 0 14.5 4.5M20 20v-3h-3"/></svg></span>
-<h3>Automação de processos</h3>
-<p>Automatização de planilhas, relatórios, tarefas repetitivas e processos administrativos.</p>
-<span class="link">Saiba mais <span aria-hidden="true">→</span></span>
-</button>
-<button type="button" class="card svc" data-service="2">
-<span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3c.5 4.5 2.5 6.5 7 7-4.5.5-6.5 2.5-7 7-.5-4.5-2.5-6.5-7-7 4.5-.5 6.5-2.5 7-7z"/><path d="M18 15c.2 1.8 1 2.6 3 3-2 .4-2.8 1.2-3 3-.2-1.8-1-2.6-3-3 2-.4 2.8-1.2 3-3z"/></svg></span>
-<h3>Inteligência artificial</h3>
-<p>Chatbots, assistentes inteligentes, agentes de IA e processamento de documentos.</p>
-<span class="link">Saiba mais <span aria-hidden="true">→</span></span>
-</button>
-<button type="button" class="card svc" data-service="3">
-<span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8.5 11h5M11 8.5v5"/></svg></span>
-<h3>Consultoria tecnológica</h3>
-<p>Diagnóstico de problemas, levantamento de requisitos e planejamento de soluções digitais.</p>
-<span class="link">Saiba mais <span aria-hidden="true">→</span></span>
-</button>
-</div>
-<div class="card cta-band reveal">
-<p>Não sabe por onde começar? <span>A primeira conversa é gratuita.</span></p>
-<a href="#contato" class="btn btn-primary">Começar um projeto</a>
-</div>
-</div>
-</section>
+      <!-- POR QUE A LUNA -->
+      <section id="sobre" class="section" aria-labelledby="h-porque">
+        <div class="wrap why">
+          <div class="pillars reveal">
+            <div class="pillar">
+              <span class="mono">01</span><strong>INOVAR.</strong>
+              <p>Buscamos soluções novas para problemas reais.</p>
+            </div>
+            <div class="pillar">
+              <span class="mono">02</span><strong>DESENVOLVER.</strong>
+              <p>Código, design e pessoas evoluindo juntos.</p>
+            </div>
+            <div class="pillar">
+              <span class="mono">03</span><strong>CONECTAR.</strong>
+              <p>Universidade, mercado e comunidade no mesmo projeto.</p>
+            </div>
+          </div>
+          <div class="reasons stagger">
+            <h2 id="h-porque">
+              Por que contratar uma empresa júnior de computação?
+            </h2>
+            <div class="card reason">
+              <span class="mono">01</span>
+              <div>
+                <h3>Preço acessível</h3>
+                <p>
+                  Somos uma associação sem fins lucrativos: você paga pelo
+                  projeto, não pela margem de uma agência.
+                </p>
+              </div>
+            </div>
+            <div class="card reason">
+              <span class="mono">02</span>
+              <div>
+                <h3>Padrão de mercado</h3>
+                <p>
+                  Código versionado, revisão em pares, gestão de projeto e
+                  [orientação de professores da UEPB].
+                </p>
+              </div>
+            </div>
+            <div class="card reason">
+              <span class="mono">03</span>
+              <div>
+                <h3>Time que trata seu projeto como vitrine</h3>
+                <p>
+                  Cada entrega é portfólio de quem fez. Por isso a gente
+                  acompanha de perto, do kickoff ao pós-entrega.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<!-- POR QUE A LUNA -->
-<section id="sobre" class="section" aria-labelledby="h-porque">
-<div class="wrap why">
-<div class="pillars reveal">
-<div class="pillar"><span class="mono">01</span><strong>INOVAR.</strong><p>Buscamos soluções novas para problemas reais.</p></div>
-<div class="pillar"><span class="mono">02</span><strong>DESENVOLVER.</strong><p>Código, design e pessoas evoluindo juntos.</p></div>
-<div class="pillar"><span class="mono">03</span><strong>CONECTAR.</strong><p>Universidade, mercado e comunidade no mesmo projeto.</p></div>
-</div>
-<div class="reasons stagger">
-<h2 id="h-porque">Por que contratar uma empresa júnior de computação?</h2>
-<div class="card reason"><span class="mono">01</span><div><h3>Preço acessível</h3><p>Somos uma associação sem fins lucrativos: você paga pelo projeto, não pela margem de uma agência.</p></div></div>
-<div class="card reason"><span class="mono">02</span><div><h3>Padrão de mercado</h3><p>Código versionado, revisão em pares, gestão de projeto e [orientação de professores da UEPB].</p></div></div>
-<div class="card reason"><span class="mono">03</span><div><h3>Time que trata seu projeto como vitrine</h3><p>Cada entrega é portfólio de quem fez. Por isso a gente acompanha de perto, do kickoff ao pós-entrega.</p></div></div>
-</div>
-</div>
-</section>
+      <!-- PROCESSO -->
+      <section id="processo" class="band section" aria-labelledby="h-processo">
+        <div class="wrap">
+          <h2 id="h-processo" class="h2 reveal" style="max-width: 720px">
+            Como trabalhamos, da ideia ao lançamento
+          </h2>
+          <div class="steps reveal" id="steps">
+            <ol>
+              <li class="step">
+                <span class="pt" aria-hidden="true"></span
+                ><span class="mono">Passo 01</span>
+                <h3>Conversa</h3>
+                <p>
+                  Um papo gratuito de [30 min] para entender sua ideia e seu
+                  objetivo.
+                </p>
+              </li>
+              <li class="step">
+                <span class="pt" aria-hidden="true"></span
+                ><span class="mono">Passo 02</span>
+                <h3>Proposta</h3>
+                <p>
+                  Escopo, prazo e investimento por escrito, antes de qualquer
+                  linha de código.
+                </p>
+              </li>
+              <li class="step">
+                <span class="pt" aria-hidden="true"></span
+                ><span class="mono">Passo 03</span>
+                <h3>Desenvolvimento</h3>
+                <p>
+                  Design e código em ciclos curtos, com você validando cada
+                  entrega.
+                </p>
+              </li>
+              <li class="step">
+                <span class="pt" aria-hidden="true"></span
+                ><span class="mono">Passo 04</span>
+                <h3>Lançamento</h3>
+                <p>
+                  Publicamos, treinamos sua equipe e damos suporte por [X meses]
+                  depois da entrega.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
 
-<!-- PROCESSO -->
-<section id="processo" class="band section" aria-labelledby="h-processo">
-<div class="wrap">
-<h2 id="h-processo" class="h2 reveal" style="max-width:720px">Como trabalhamos, da ideia ao lançamento</h2>
-<div class="steps reveal" id="steps">
-<ol>
-<li class="step"><span class="pt" aria-hidden="true"></span><span class="mono">Passo 01</span><h3>Conversa</h3><p>Um papo gratuito de [30 min] para entender sua ideia e seu objetivo.</p></li>
-<li class="step"><span class="pt" aria-hidden="true"></span><span class="mono">Passo 02</span><h3>Proposta</h3><p>Escopo, prazo e investimento por escrito, antes de qualquer linha de código.</p></li>
-<li class="step"><span class="pt" aria-hidden="true"></span><span class="mono">Passo 03</span><h3>Desenvolvimento</h3><p>Design e código em ciclos curtos, com você validando cada entrega.</p></li>
-<li class="step"><span class="pt" aria-hidden="true"></span><span class="mono">Passo 04</span><h3>Lançamento</h3><p>Publicamos, treinamos sua equipe e damos suporte por [X meses] depois da entrega.</p></li>
-</ol>
-</div>
-</div>
-</section>
+      <!-- MISSÕES -->
+      <section id="missoes" class="section" aria-labelledby="h-missoes">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 id="h-missoes" class="h2">Cases e portfólio</h2>
+            <div class="arrows">
+              <button
+                type="button"
+                class="arrow"
+                id="prev"
+                aria-label="Missão anterior"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                class="arrow"
+                id="next"
+                aria-label="Próxima missão"
+              >
+                →
+              </button>
+            </div>
+          </div>
+          <div
+            class="track stagger"
+            id="track"
+            tabindex="0"
+            aria-label="Missões concluídas"
+          >
+            <!-- preenchido pelo script a partir de CASES -->
+          </div>
+          <div class="dots" id="dots" aria-label="Escolher missão"></div>
+          <div class="center">
+            <a href="#missoes" class="btn btn-ghost">Ver todas as missões</a>
+          </div>
+        </div>
+      </section>
 
-<!-- MISSÕES -->
-<section id="missoes" class="section" aria-labelledby="h-missoes">
-<div class="wrap">
-<div class="sec-head reveal">
-<h2 id="h-missoes" class="h2">Cases e portfólio</h2>
-<div class="arrows">
-<button type="button" class="arrow" id="prev" aria-label="Missão anterior">←</button>
-<button type="button" class="arrow" id="next" aria-label="Próxima missão">→</button>
-</div>
-</div>
-<div class="track stagger" id="track" tabindex="0" aria-label="Missões concluídas">
-<!-- preenchido pelo script a partir de CASES -->
-</div>
-<div class="dots" id="dots" aria-label="Escolher missão"></div>
-<div class="center"><a href="#missoes" class="btn btn-ghost">Ver todas as missões</a></div>
-</div>
-</section>
+      <!-- EQUIPE -->
+      <section
+        id="tripulacao"
+        class="section"
+        aria-labelledby="h-time"
+        style="border-top: 1px solid var(--line)"
+      >
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+                max-width: 720px;
+              "
+            >
+              <h2 id="h-time" class="h2">Nossa equipe</h2>
+              <p class="lead" style="font-size: 18px">
+                Gente de verdade por trás de cada linha de código.
+              </p>
+            </div>
+            <a href="#tripulacao" class="link"
+              >Conheça a tripulação completa
+              <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="team stagger">
+            <div class="card member">
+              <div class="ph">Foto do membro</div>
+              <span class="mono">Presidência</span
+              ><strong>[Nome Sobrenome]</strong
+              ><span>[Ciência da Computação · 5º per.]</span>
+            </div>
+            <div class="card member">
+              <div class="ph">Foto do membro</div>
+              <span class="mono">Diretoria de Projetos</span
+              ><strong>[Nome Sobrenome]</strong
+              ><span>[Ciência da Computação · 3º per.]</span>
+            </div>
+            <div class="card member">
+              <div class="ph">Foto do membro</div>
+              <span class="mono">Diretoria de Marketing</span
+              ><strong>[Nome Sobrenome]</strong
+              ><span>[Ciência da Computação · 4º per.]</span>
+            </div>
+            <div class="card member">
+              <div class="ph">Foto do membro</div>
+              <span class="mono">Gestão de Pessoas</span
+              ><strong>[Nome Sobrenome]</strong
+              ><span>[Ciência da Computação · 2º per.]</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<!-- EQUIPE -->
-<section id="tripulacao" class="section" aria-labelledby="h-time" style="border-top:1px solid var(--line)">
-<div class="wrap">
-<div class="sec-head reveal">
-<div style="display:flex;flex-direction:column;gap:18px;max-width:720px">
-<h2 id="h-time" class="h2">Nossa equipe</h2>
-<p class="lead" style="font-size:18px">Gente de verdade por trás de cada linha de código.</p>
-</div>
-<a href="#tripulacao" class="link">Conheça a tripulação completa <span aria-hidden="true">→</span></a>
-</div>
-<div class="team stagger">
-<div class="card member"><div class="ph">Foto do membro</div><span class="mono">Presidência</span><strong>[Nome Sobrenome]</strong><span>[Ciência da Computação · 5º per.]</span></div>
-<div class="card member"><div class="ph">Foto do membro</div><span class="mono">Diretoria de Projetos</span><strong>[Nome Sobrenome]</strong><span>[Ciência da Computação · 3º per.]</span></div>
-<div class="card member"><div class="ph">Foto do membro</div><span class="mono">Diretoria de Marketing</span><strong>[Nome Sobrenome]</strong><span>[Ciência da Computação · 4º per.]</span></div>
-<div class="card member"><div class="ph">Foto do membro</div><span class="mono">Gestão de Pessoas</span><strong>[Nome Sobrenome]</strong><span>[Ciência da Computação · 2º per.]</span></div>
-</div>
-</div>
-</section>
+      <!-- FAQ -->
+      <section id="faq" class="band section" aria-labelledby="h-faq">
+        <div class="wrap faq">
+          <div class="faq-side reveal">
+            <h2 id="h-faq" class="h2">Perguntas frequentes</h2>
+            <p class="lead">
+              Não achou sua dúvida? <a href="#contato">Fale com a gente</a> ou
+              chame no WhatsApp.
+            </p>
+          </div>
+          <div class="faq-list stagger" id="faq-list">
+            <!-- preenchido pelo script a partir de FAQ -->
+          </div>
+        </div>
+      </section>
 
-<!-- FAQ -->
-<section id="faq" class="band section" aria-labelledby="h-faq">
-<div class="wrap faq">
-<div class="faq-side reveal">
-<h2 id="h-faq" class="h2">Perguntas frequentes</h2>
-<p class="lead">Não achou sua dúvida? <a href="#contato">Fale com a gente</a> ou chame no WhatsApp.</p>
-</div>
-<div class="faq-list stagger" id="faq-list">
-<!-- preenchido pelo script a partir de FAQ -->
-</div>
-</div>
-</section>
+      <!-- CONTATO -->
+      <section id="contato" class="contact section" aria-labelledby="h-contato">
+        <div class="wrap contact-in">
+          <div
+            style="display: flex; flex-direction: column; gap: 24px"
+            class="reveal"
+          >
+            <h2 id="h-contato">
+              Tem uma ideia? Vamos colocá-la em <span>órbita.</span>
+            </h2>
+            <p class="lead" style="font-size: 19px">
+              Conte o que você precisa. Respondemos em até [48h] úteis com os
+              próximos passos, sem compromisso.
+            </p>
+            <dl>
+              <dt class="mono">WhatsApp</dt>
+              <dd><a href="#contato">([00]) [00000-0000]</a></dd>
+              <dt class="mono">E-mail</dt>
+              <dd>contato@[luna].com.br</dd>
+              <dt class="mono">Instagram</dt>
+              <dd>@[luna.ej]</dd>
+              <dt class="mono">Endereço</dt>
+              <dd>[Prédio], UEPB – [Campus, Cidade – PB]</dd>
+            </dl>
+          </div>
+          <div class="card form-card reveal">
+            <form id="form" novalidate>
+              <h3>Conte sua ideia</h3>
+              <div class="row">
+                <label class="field"
+                  ><span>Nome *</span
+                  ><input
+                    type="text"
+                    name="nome"
+                    id="f-nome"
+                    autocomplete="name"
+                    placeholder="Como podemos te chamar?"
+                    aria-describedby="e-nome" /><small
+                    class="err"
+                    id="e-nome"
+                  ></small
+                ></label>
+                <label class="field"
+                  ><span>WhatsApp ou e-mail *</span
+                  ><input
+                    type="text"
+                    name="contato"
+                    id="f-contato"
+                    autocomplete="email"
+                    placeholder="(00) 00000-0000"
+                    aria-describedby="e-contato" /><small
+                    class="err"
+                    id="e-contato"
+                  ></small
+                ></label>
+              </div>
+              <fieldset>
+                <legend class="legend" style="margin-bottom: 10px">
+                  O que você quer lançar? *
+                </legend>
+                <div class="chips" id="chips" aria-describedby="e-tipo"></div>
+                <small class="err" id="e-tipo"></small>
+              </fieldset>
+              <label class="field"
+                ><span>Conte sua ideia (opcional)</span
+                ><textarea
+                  name="ideia"
+                  rows="4"
+                  placeholder="Ex.: quero automatizar os relatórios que hoje faço na mão toda semana."
+                ></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary btn-lg" id="submit">
+                Enviar minha ideia →
+              </button>
+              <p class="form-note">
+                Seus dados ficam só com a gente. Prefere conversar?
+                <a href="#contato">Chame no WhatsApp</a>.
+              </p>
+            </form>
+            <div class="success" id="success" hidden>
+              <span class="check" aria-hidden="true"
+                ><svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#C4B5FD"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+              ></span>
+              <h3 tabindex="-1" id="success-title">Recebemos sua ideia!</h3>
+              <p>
+                Em até [48h] úteis alguém da tripulação vai te chamar para uma
+                primeira conversa. Enquanto isso, que tal ver o que já lançamos?
+              </p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap">
+                <a href="#missoes" class="btn btn-primary">Ver missões</a>
+                <button type="button" class="btn btn-ghost" id="again">
+                  Enviar outra ideia
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-<!-- CONTATO -->
-<section id="contato" class="contact section" aria-labelledby="h-contato">
-<div class="wrap contact-in">
-<div style="display:flex;flex-direction:column;gap:24px" class="reveal">
-<h2 id="h-contato">Tem uma ideia? Vamos colocá-la em <span>órbita.</span></h2>
-<p class="lead" style="font-size:19px">Conte o que você precisa. Respondemos em até [48h] úteis com os próximos passos, sem compromisso.</p>
-<dl>
-<dt class="mono">WhatsApp</dt><dd><a href="#contato">([00]) [00000-0000]</a></dd>
-<dt class="mono">E-mail</dt><dd>contato@[luna].com.br</dd>
-<dt class="mono">Instagram</dt><dd>@[luna.ej]</dd>
-<dt class="mono">Endereço</dt><dd>[Prédio], UEPB – [Campus, Cidade – PB]</dd>
-</dl>
-</div>
-<div class="card form-card reveal">
-<form id="form" novalidate>
-<h3>Conte sua ideia</h3>
-<div class="row">
-<label class="field"><span>Nome *</span><input type="text" name="nome" id="f-nome" autocomplete="name" placeholder="Como podemos te chamar?" aria-describedby="e-nome"><small class="err" id="e-nome"></small></label>
-<label class="field"><span>WhatsApp ou e-mail *</span><input type="text" name="contato" id="f-contato" autocomplete="email" placeholder="(00) 00000-0000" aria-describedby="e-contato"><small class="err" id="e-contato"></small></label>
-</div>
-<fieldset>
-<legend class="legend" style="margin-bottom:10px">O que você quer lançar? *</legend>
-<div class="chips" id="chips" aria-describedby="e-tipo"></div>
-<small class="err" id="e-tipo"></small>
-</fieldset>
-<label class="field"><span>Conte sua ideia (opcional)</span><textarea name="ideia" rows="4" placeholder="Ex.: quero automatizar os relatórios que hoje faço na mão toda semana."></textarea></label>
-<button type="submit" class="btn btn-primary btn-lg" id="submit">Enviar minha ideia →</button>
-<p class="form-note">Seus dados ficam só com a gente. Prefere conversar? <a href="#contato">Chame no WhatsApp</a>.</p>
-</form>
-<div class="success" id="success" hidden>
-<span class="check" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-<h3 tabindex="-1" id="success-title">Recebemos sua ideia!</h3>
-<p>Em até [48h] úteis alguém da tripulação vai te chamar para uma primeira conversa. Enquanto isso, que tal ver o que já lançamos?</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap">
-<a href="#missoes" class="btn btn-primary">Ver missões</a>
-<button type="button" class="btn btn-ghost" id="again">Enviar outra ideia</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-</main>
+    <!-- RODAPÉ -->
+    <footer>
+      <div class="wrap foot">
+        <div class="foot-top">
+          <div class="foot-brand">
+            <a href="#topo" class="brand"
+              ><svg width="48" height="29" aria-hidden="true">
+                <use href="#luna-logo" /></svg
+              ><span>LUNA</span></a
+            >
+            <p>Tecnologia feita por estudantes, com padrão de mercado.</p>
+            <a
+              href="#contato"
+              class="btn btn-primary"
+              style="width: max-content"
+              >Fale com a gente</a
+            >
+          </div>
+          <nav class="foot-col" aria-label="Rodapé">
+            <span class="mono">Navegação</span>
+            <a href="paginas/sobre.html">Sobre</a
+            ><a href="paginas/missoes.html">Missões</a
+            ><a href="paginas/tripulacao.html">Tripulação</a
+            ><a href="paginas/faq.html">FAQ</a>
+          </nav>
+          <div class="foot-col">
+            <span class="mono">Serviços</span>
+            <button type="button" class="link" data-service="0">
+              Desenvolvimento de software
+            </button>
+            <button type="button" class="link" data-service="1">
+              Automação de processos
+            </button>
+            <button type="button" class="link" data-service="2">
+              Inteligência artificial
+            </button>
+            <button type="button" class="link" data-service="3">
+              Consultoria tecnológica
+            </button>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span
+            >© 2026 LUNA — Empresa Júnior de Computação da UEPB · CNPJ
+            [00.000.000/0001-00]</span
+          >
+          <div>
+            <a href="https://www.instagram.com/luna.uepb/" target="_blank"
+              >Instagram</a
+            ><a href="#topo" target="_blank">LinkedIn</a
+            ><a href="https://github.com/lunauepb" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </footer>
 
-<!-- RODAPÉ -->
-<footer>
-<div class="wrap foot">
-<div class="foot-top">
-<div class="foot-brand">
-<a href="#topo" class="brand"><svg width="48" height="29" aria-hidden="true"><use href="#luna-logo"/></svg><span>LUNA</span></a>
-<p>Tecnologia feita por estudantes, com padrão de mercado.</p>
-<a href="#contato" class="btn btn-primary" style="width:max-content">Fale com a gente</a>
-</div>
-<nav class="foot-col" aria-label="Rodapé">
-<span class="mono">Navegação</span>
-<a href="paginas/sobre.html">Sobre</a><a href="paginas/missoes.html">Missões</a><a href="paginas/tripulacao.html">Tripulação</a><a href="paginas/faq.html">FAQ</a>
-</nav>
-<div class="foot-col">
-<span class="mono">Serviços</span>
-<button type="button" class="link" data-service="0">Desenvolvimento de software</button>
-<button type="button" class="link" data-service="1">Automação de processos</button>
-<button type="button" class="link" data-service="2">Inteligência artificial</button>
-<button type="button" class="link" data-service="3">Consultoria tecnológica</button>
-</div>
-</div>
-<div class="foot-bottom">
-<span>© 2026 LUNA — Empresa Júnior de Computação da UEPB · CNPJ [00.000.000/0001-00]</span>
-<div><a href="#topo">Instagram</a><a href="#topo">LinkedIn</a><a href="#topo">GitHub</a></div>
-</div>
-</div>
-</footer>
+    <a href="#contato" class="wa" aria-label="Falar no WhatsApp">
+      <span class="tip" aria-hidden="true">Fale com a gente no WhatsApp</span>
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#1B1438"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z" />
+        <path
+          d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"
+        />
+      </svg>
+    </a>
 
-<a href="#contato" class="wa" aria-label="Falar no WhatsApp">
-<span class="tip" aria-hidden="true">Fale com a gente no WhatsApp</span>
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1B1438" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>
-</a>
+    <!-- MODAL (serviços e cases) -->
+    <dialog id="modal" aria-labelledby="m-title">
+      <div class="m-in" id="m-body"></div>
+    </dialog>
 
-<!-- MODAL (serviços e cases) -->
-<dialog id="modal" aria-labelledby="m-title">
-<div class="m-in" id="m-body"></div>
-</dialog>
-
-<script src="js/main.js"></script>
-</body>
+    <script src="js/main.js"></script>
+  </body>
 </html>

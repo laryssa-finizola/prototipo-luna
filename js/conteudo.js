@@ -7,19 +7,19 @@ window.LUNA = (() => {
     { title: 'Desenvolvimento de software', chip: 'Software sob medida',
       desc: 'Sistemas personalizados, plataformas web, aplicativos e portais.',
       items: ['Sistemas personalizados para a sua operação', 'Plataformas web e painéis', 'Aplicativos Android e iOS', 'Portais e áreas do cliente'],
-      prazo: '[X a Y semanas]', paraQuem: 'Empresas, startups e projetos sociais' },
+      prazo: '4 a 14 semanas', paraQuem: 'Empresas, startups e projetos sociais' },
     { title: 'Automação de processos', chip: 'Automação',
       desc: 'Automatização de planilhas, relatórios, tarefas repetitivas e processos administrativos.',
       items: ['Planilhas que se atualizam sozinhas', 'Relatórios gerados automaticamente', 'Integração entre sistemas que você já usa', 'Rotinas administrativas sem retrabalho'],
-      prazo: '[X a Y semanas]', paraQuem: 'Quem perde horas com trabalho manual' },
+      prazo: '2 a 3 semanas', paraQuem: 'Quem perde horas com trabalho manual' },
     { title: 'Inteligência artificial', chip: 'Inteligência artificial',
       desc: 'Chatbots, assistentes inteligentes, agentes de IA e processamento de documentos.',
       items: ['Chatbots de atendimento', 'Assistentes inteligentes para a equipe', 'Agentes de IA que executam tarefas', 'Leitura e extração de dados de documentos'],
-      prazo: '[X a Y semanas]', paraQuem: 'Atendimento, operações e documentos' },
+      prazo: '3 a 8 semanas', paraQuem: 'Atendimento, operações e documentos' },
     { title: 'Consultoria tecnológica', chip: 'Consultoria',
       desc: 'Diagnóstico de problemas, levantamento de requisitos e planejamento de soluções digitais.',
       items: ['Diagnóstico de problemas', 'Levantamento de requisitos', 'Planejamento de soluções digitais', 'Escolha das tecnologias certas'],
-      prazo: '[X semanas]', paraQuem: 'Quem quer planejar antes de investir' }
+      prazo: '2 semanas', paraQuem: 'Quem quer planejar antes de investir' }
   ];
 
   const CASES = [
